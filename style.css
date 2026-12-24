@@ -55,3 +55,54 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(max-width:700px){.site-logo{top:16px;left:16px;width:138px}.partner-logos{top:16px;right:16px;gap:12px}.nus-logo{height:42px}.ual-logo{width:88px}.city-picker,.city-controls{top:80px}.type-controls{top:140px}}
 
 @media(max-width:700px) and (orientation:portrait){.inspector{left:12px;right:12px;top:auto;bottom:64px;width:calc(100% - 24px);max-height:50svh;transform:none}.building-image img{height:210px}.attribute-grid{grid-template-columns:1fr 1fr}}
+
+/* Inline reconstruction below the building details. */
+.building-model-panel{margin:0 16px 16px}
+.building-model-frame{height:310px;border-radius:9px;background:#c4c7cb;overflow:hidden}
+.building-model-frame model-viewer{display:block;width:100%;height:100%;--poster-color:transparent;background:transparent}
+.building-model-frame>img.building-model-poster{height:100%;width:100%;object-fit:contain;background:transparent}
+.building-model-status{margin:8px 0;color:var(--muted);font-size:12px}
+.building-model-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;color:var(--muted);font-size:11px}
+.building-model-footer button{border:0;border-radius:7px;background:transparent;color:var(--muted);font:inherit;font-size:12px;min-height:34px;padding:7px 10px;cursor:pointer}
+.building-model-footer button:hover{background:#ffffff10;color:var(--ink)}
+.building-model-footer button:disabled{opacity:.45;cursor:wait}
+@media(max-width:700px){.building-model-panel{margin:0 10px 12px}.building-model-frame{height:245px}}
+
+.building-model-footer{flex-wrap:wrap}
+.building-model-actions{display:flex;align-items:center;gap:4px;margin-left:auto}
+.building-model-footer .apply-model-to-map{color:var(--accent);background:#77decc12}
+.building-model-footer .apply-model-to-map[aria-pressed=true]{background:#77decc24}
+
+.building-model-frame canvas{display:block;width:100%;height:100%;touch-action:none;outline-offset:-3px}
+
+/* Map credits sit on their own line below the project links. */
+.maplibregl-ctrl-bottom-right{bottom:0}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group{margin-bottom:36px}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib.maplibregl-compact{margin:0 10px 4px}
+.project-credit{bottom:38px}
+@media(max-width:700px){.project-credit{bottom:46px}.maplibregl-ctrl-bottom-left{bottom:62px}.maplibregl-ctrl-bottom-right .maplibregl-ctrl-group{margin-bottom:46px}}
+@media(max-width:700px) and (orientation:portrait){.inspector{bottom:74px}}
+
+/* Loading and the arrival from globe to street map. */
+#globe{opacity:0;transition:opacity .9s ease}#globe.is-ready{opacity:1}
+#city-map{transition:opacity .8s ease}
+.city-view.arriving{pointer-events:none}.city-view.arriving .city-controls{pointer-events:auto}
+.city-view.arriving #city-map,.city-view.arriving .type-controls{opacity:0}
+.type-controls{transition:opacity .5s ease}
+.world-view:has(~.city-view:not([hidden])) .city-picker{visibility:hidden}
+.map-loading{position:absolute;left:50%;top:50%;z-index:5;transform:translate(-50%,-50%);display:flex;align-items:center;gap:11px;color:var(--muted);font-size:12px;pointer-events:none;animation:loading-in .4s .35s both}
+.map-loading>span:first-child{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:loading-pulse 1.4s ease-in-out infinite}
+@keyframes loading-in{from{opacity:0}}
+@keyframes loading-pulse{50%{opacity:.25;scale:.7}}
+
+/* Detections arrive one by one: box in the photograph, line and number on the map. */
+.is-revealed{--at:calc(var(--order,0)*.28s)}
+.detection-box.is-revealed{animation:box-in .4s var(--at) ease-out backwards}
+.is-revealed .line-base{stroke-dasharray:1;animation:line-draw .5s calc(var(--at) + .1s) ease-out backwards}
+.is-revealed .line-glow,.is-revealed .line-shine{animation:light-in .6s calc(var(--at) + .6s) backwards}
+.building-marker.is-revealed{animation:marker-in .35s calc(var(--at) + .5s) ease-out backwards}
+@keyframes box-in{from{opacity:0;scale:1.12}}
+@keyframes line-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes light-in{from{opacity:0}}
+@keyframes marker-in{from{opacity:0;scale:.4}}
+@media(prefers-reduced-motion:reduce){#globe,#city-map,.type-controls{transition:none}}

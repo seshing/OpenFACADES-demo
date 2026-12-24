@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenFACADES · Explorer</title><meta name="description" content="Explore real street views, detected buildings, and visually inferred architectural attributes.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e625b'/%3E%3Cpath d='M8 25V9l8-4 8 4v16M12 12h3m3 0h3m-9 5h3m3 0h3m-9 5h3m3 0h3' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="style.css?v=33"><script src="vendor/maplibre-gl.js" defer></script><script src="app.js?v=28" defer></script>
+<link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="style.css?v=34"><script src="vendor/maplibre-gl.js" defer></script><script src="app.js?v=40" defer></script>
 </head><body>
 <main>
 <a class="site-logo" href="./" aria-label="OpenFACADES home"><img src="assets/logo.png" alt="OpenFACADES"></a>
@@ -24,6 +24,7 @@
     </div><section id="building-panel" class="building-panel" hidden></section>
   </section>
 </section>
+<div id="map-loading" class="map-loading" role="status" hidden><span aria-hidden="true"></span><span id="map-loading-text"></span></div>
 <footer class="project-credit"><a href="https://seshing.github.io/" target="_blank" rel="noopener">Xiucheng Liang</a><span>·</span><span>OpenFACADES</span><span>·</span><a href="https://github.com/seshing/OpenFACADES" target="_blank" rel="noopener">GitHub ↗</a><span>·</span><a href="https://doi.org/10.1016/j.isprsjprs.2025.10.014" target="_blank" rel="noopener">Paper ↗</a></footer>
 <p id="load-error" class="load-error glass" role="alert" hidden></p>
 </main></body></html>

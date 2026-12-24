@@ -1,0 +1,59 @@
+{
+  "osm_way_id": "33806998",
+  "origin": [
+    8.55335037705094,
+    47.374264632100775
+  ],
+  "bounds": [
+    [
+      8.5530314,
+      47.3740651
+    ],
+    [
+      8.5536909,
+      47.3744613
+    ]
+  ],
+  "height_m": 11.2,
+  "height_status": "assumed from previous AI proportions; not measured",
+  "horizontal_alignment": "Whole mesh oriented-envelope fit to OSM envelope; not a local footprint or facade fit",
+  "heading_rule": "Long axis matched to OSM, 180-degree ambiguity resolved from prior image camera; approximate",
+  "heading_degrees": 37.6901220879105,
+  "scale_factors": [
+    47.77412380711899,
+    42.022676687043806,
+    31.719668656972775
+  ],
+  "source_sha256": "830daf0ab3ad53e8642722c84d0bfaa8adc1e58b748e5b69264945a25465aaa1",
+  "faces": 198956,
+  "model_matrix": [
+    [
+      37.81206990393098,
+      0.0,
+      25.701397708297645,
+      -0.37475987836508434
+    ],
+    [
+      0.0,
+      31.719668656972775,
+      0.0,
+      5.639896185740145
+    ],
+    [
+      -29.199524045087664,
+      0.0,
+      33.2467379218209,
+      -1.6389568186516708
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "units": "local metres, X east / Y up / Z south",
+  "experimental": true,
+  "footprint_license": "ODbL-1.0",
+  "footprint_source": "https://www.openstreetmap.org/way/33806998"
+}
