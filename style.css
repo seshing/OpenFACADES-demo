@@ -106,3 +106,7 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @keyframes light-in{from{opacity:0}}
 @keyframes marker-in{from{opacity:0;scale:.4}}
 @media(prefers-reduced-motion:reduce){#globe,#city-map,.type-controls{transition:none}}
+/* The back and close buttons stay in reach while the panel scrolls. */
+.inspector-controls{position:sticky;top:0;z-index:3;background:#161f2bf7}
+@media(max-width:700px){.city-picker{z-index:7}.city-list{max-height:calc(100svh - 156px)}}
+@media(max-width:700px) and (orientation:portrait){.inspector{max-height:max(50svh,310px)}}
